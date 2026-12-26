@@ -22,6 +22,17 @@
 #import <string.h>
 #import <unistd.h>
 
+// iOS 27 grew HOST_VM_INFO64 to 0x68 integer words (0x1a0 bytes). The
+// installed iOS 26.2 SDK headers still describe the older 40-word layout.
+// Terminus treats the buffer as opaque words, so mirror the running ABI
+// when built against an older SDK.
+#if defined(__IPHONE_OS_VERSION_MAX_ALLOWED) && __IPHONE_OS_VERSION_MAX_ALLOWED < 270000
+#undef HOST_VM_INFO64_COUNT
+#define HOST_VM_INFO64_COUNT 0x68
+typedef struct { uint32_t words[0x68]; } KRWHostVMStatistics64Data;
+#define vm_statistics64_data_t KRWHostVMStatistics64Data
+#endif
+
 static NSString *const KRWErrorDomain = @"com.0xjohnny.krw";
 
 static const uint64_t kScratchChildAOffset = 0x800ULL;
@@ -1186,7 +1197,10 @@ static void KSLideLogToContext(void *opaque, const char *message) {
     uint32_t sourceSubtype = Read32(data, 8);
     if (Read32(data, 0) != 0xbeefface || Read32(data, 4) != 0x80 ||
         !_profile->hwxCPUSubtype ||
-        (sourceSubtype != 7 && sourceSubtype != _profile->hwxCPUSubtype)) {
+        // Subtype 3 (H12), 7 (H16) and 11 (H18) carriers are retargeted to
+        // the running ANE; any other source must already be native.
+        (sourceSubtype != 3 && sourceSubtype != 7 && sourceSubtype != 11 &&
+         sourceSubtype != _profile->hwxCPUSubtype)) {
         [self fail:[NSString stringWithFormat:@"template %@ header mismatch", name]
               code:10 error:error];
         return nil;

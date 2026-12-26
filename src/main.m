@@ -168,6 +168,7 @@ static NSString *SystemValue(const char *name)
             [arguments containsObject:@"--fast-bulk-rw-proof"];
         BOOL proofDuringInit = standardProofDuringInit || bulkProofDuringInit;
         krw_log_block_t logger = ^(NSString *line) {
+            NSLog(@"[Terminus] %@", line);
             [self appendLog:line];
         };
         int status = krw_init(logger);
