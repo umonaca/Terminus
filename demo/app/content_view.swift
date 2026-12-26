@@ -38,6 +38,11 @@ struct ContentView: View {
         phase == .idle || phase == .done
     }
 
+    private var appName: String {
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String
+            ?? "Demo"
+    }
+
     var body: some View {
         VStack {
             Spacer()
@@ -49,7 +54,7 @@ struct ContentView: View {
             .disabled(!isEnabled)
             Spacer()
         }
-        .navigationTitle("Demo")
+        .navigationTitle(appName)
         .navigationBarTitleDisplayMode(.inline)
         .onAppear {
             if CommandLine.arguments.contains("--auto-run") {

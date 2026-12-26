@@ -14,7 +14,9 @@ def read(path: Path) -> str:
 def main() -> None:
     project = read(ROOT / "Demo.xcodeproj" / "project.pbxproj")
     assert "PRODUCT_BUNDLE_IDENTIFIER = com.forcequit.demo;" in project
+    assert "PRODUCT_BUNDLE_IDENTIFIER = com.forcequit.chiikawa;" in project
     assert "name = Demo;" in project
+    assert "name = Chiikawa;" in project
     assert "DEVELOPMENT_TEAM" not in project
     assert "/Users/" not in project
     assert "../sources/krw" in project
@@ -22,6 +24,12 @@ def main() -> None:
     assert "kaslr_slide.c in Sources" in project
     assert "grabkernel.m in Sources" in project
     assert (KRW / "krw.m").is_file()
+    chiikawa_plist = read(APP / "chiikawa" / "Info.plist")
+    assert "<key>CFBundleDisplayName</key>\n    <string>Chiikawa</string>" in chiikawa_plist
+    chiikawa_icon = (APP / "chiikawa" / "Assets.xcassets" / "AppIcon.appiconset"
+                     / "appicon-1024.png")
+    assert chiikawa_icon.is_file()
+    assert (APP / "chiikawa" / "revealer_squircle.png").is_file()
 
     runner = read(APP / "demo_run.m")
     targets = read(APP / "demo_target.m")
