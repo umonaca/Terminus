@@ -89,7 +89,7 @@ BOOL RCDuoWorkerIOTROTrigger(RCDuoWorkerIO *io, NSError **error);
 BOOL RCDuoWorkerIOTRORestore(RCDuoWorkerIO *io, NSError **error);
 void RCDuoWorkerIOClose(RCDuoWorkerIO *io);
 
-/// Foreground service for the exact iPhone19,4 / 24A94425 build.
+/// Foreground service for the exact arm64e.x1 RemoteCall targets.
 /// Enables a process-local random token for the in-app worker topology. Call
 /// this before starting the server thread. Cross-process callers still use
 /// the explicit --rc-token argument.

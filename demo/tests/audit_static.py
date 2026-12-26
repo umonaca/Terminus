@@ -30,8 +30,9 @@ def main() -> None:
         "iPhone12,8",
         "24B156",
         "iPhone19,2",
-        "24A446",
         "iPhone19,4",
+        "iPhone18,3",
+        "24A446",
         "24A94425",
     ):
         assert value in targets
@@ -51,7 +52,27 @@ def main() -> None:
         "24A446 final nested run loop is disabled",
     ):
         assert invariant in duo
-    for value in ("0xfffffe000b7c8840", "0xfffffe000b87f948"):
+    for value in (
+        "0xfffffe000b7c8840",
+        "0xfffffe000b87f948",
+        "0xfffffe000b79c840",
+        "0xfffffe000b853618",
+        "0xfffffe0007ea1600",
+        "KRWDuoRemoteCallTargetIPhone18_3_24A446",
+        "offsets.thread_mach_exc_os_reason = 0x3c0;",
+        "offsets.thread_mach_exc_type = 0x3c4;",
+        "offsets.thread_mach_exc_code = 0x3c8;",
+        "offsets.thread_mach_exc_subcode = 0x3d0;",
+        "offsets.thread_task_threads = 0x410;",
+        "offsets.thread_t_tro = 0x420;",
+        "offsets.thread_ipc_active = 0x43b;",
+        "offsets.thread_ast = 0x43c;",
+        "offsets.thread_mutex_lck_mtx_data = 0x448;",
+        "offsets.thread_control_port = 0x458;",
+        "offsets.thread_ctid = 0x4f8;",
+        "offsets.thread_size = 0x5e0;",
+        "offsets.thread_zone_element_size = 0x7e0;",
+    ):
         assert value in offsets
 
     print("PASS")
