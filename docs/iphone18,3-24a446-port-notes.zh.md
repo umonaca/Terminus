@@ -45,7 +45,7 @@ RemoteCall Demo 适配到 iPhone 17（`iPhone18,3`，V57AP，iOS 27.0.1 build
 | 主机工具链 | Xcode 26.3，iPhoneOS 26.2 SDK，macOS 15.x（Darwin 24.6） |
 | 签名 | Team `7U98AG2JMJ`，wildcard provisioning profile，`ARCHS=arm64e` |
 | Demo bundle ID | `com.forcequit.demo` |
-| Chiikawa bundle ID | `com.forcequit.chiikawa` |
+| Chiikawa bundle ID | `moe.jabberwocky.chiikawa` |
 
 所有地址和偏移都从该精确 build 的 raw kernelcache 推导；精确的 IM4P
 kernelcache 被预先推入 App 容器缓存，避免真机测试依赖在线固件下载。
@@ -228,7 +228,7 @@ Demo 容器中没有残留 `Documents/bulk_session.open`。TRO 轮换后保留�
 
 自定义 App 以独立的 `Chiikawa` Xcode target 实现，而不是修改已安装的 Demo：
 
-- Bundle ID：`com.forcequit.chiikawa`
+- Bundle ID：`moe.jabberwocky.chiikawa`
 - 显示名称：`Chiikawa`
 - 可执行文件/product 名称：`Chiikawa`
 - 资源目录：`demo/app/chiikawa/`
@@ -322,7 +322,7 @@ respring 只重启 SpringBoard 用户态进程，不会清除内核侧的 ANE/tr
 ### 7.8 独立安装与图标规则
 
 为了保留已安装的 Demo，变体使用独立 bundle ID
-（`com.forcequit.chiikawa`）。App 图标必须是不透明 RGB；悬浮 PNG 则故意
+（`moe.jabberwocky.chiikawa`）。App 图标必须是不透明 RGB；悬浮 PNG 则故意
 使用 RGBA 透明圆角，并复用原蒙版以保持与 `{R}` 图标一致的形状。后缀为
 `.image` 的文件实际是 JPEG，需要按实际格式转换；300×300 源图缩到 200×200，
 并另生成 1024×1024 不透明 App 图标。

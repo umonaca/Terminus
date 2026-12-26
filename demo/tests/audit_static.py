@@ -14,7 +14,7 @@ def read(path: Path) -> str:
 def main() -> None:
     project = read(ROOT / "Demo.xcodeproj" / "project.pbxproj")
     assert "PRODUCT_BUNDLE_IDENTIFIER = com.forcequit.demo;" in project
-    assert "PRODUCT_BUNDLE_IDENTIFIER = com.forcequit.chiikawa;" in project
+    assert "PRODUCT_BUNDLE_IDENTIFIER = moe.jabberwocky.chiikawa;" in project
     assert "name = Demo;" in project
     assert "name = Chiikawa;" in project
     assert "DEVELOPMENT_TEAM" not in project

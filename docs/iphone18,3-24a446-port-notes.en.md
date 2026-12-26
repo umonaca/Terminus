@@ -48,7 +48,7 @@ On-device results:
 | Host toolchain | Xcode 26.3, iPhoneOS 26.2 SDK, macOS 15.x (Darwin 24.6) |
 | Signing | Team `7U98AG2JMJ`, wildcard provisioning profile, `ARCHS=arm64e` |
 | Demo bundle ID | `com.forcequit.demo` |
-| Chiikawa bundle ID | `com.forcequit.chiikawa` |
+| Chiikawa bundle ID | `moe.jabberwocky.chiikawa` |
 
 The exact-build raw kernelcache was used for every address and offset
 derivation; the exact IM4P kernelcache was pushed into the app container cache
@@ -240,7 +240,7 @@ kernel-side state.
 The custom app was implemented as a separate Xcode target named `Chiikawa`
 rather than modifying the installed Demo:
 
-- Bundle ID: `com.forcequit.chiikawa`
+- Bundle ID: `moe.jabberwocky.chiikawa`
 - Display name: `Chiikawa`
 - Executable/product name: `Chiikawa`
 - Resources: `demo/app/chiikawa/`
@@ -344,7 +344,7 @@ appears stuck. Launch with:
 ### 7.8 Separate install and icon rules
 
 To preserve the installed Demo, install the variant with a different bundle
-ID (`com.forcequit.chiikawa`). App icons must be opaque RGB; the overlay PNG
+ID (`moe.jabberwocky.chiikawa`). App icons must be opaque RGB; the overlay PNG
 is intentionally RGBA with transparent rounded corners, using the original
 mask so its shape matches the existing `{R}` icon. A JPEG with a `.image`
 extension still needs format-aware conversion; the 300×300 source was resized
