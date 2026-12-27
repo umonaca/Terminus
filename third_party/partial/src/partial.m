@@ -134,9 +134,12 @@
         return err(@"Server did not return a 200 status code!");
     }
 
-    // Check for range support
+    // Accept-Ranges is optional and some CDN edges or proxies omit it on
+    // HEAD while still serving valid 206 responses. Reject only an explicit
+    // unsupported declaration; _getBytesInRange verifies every response is
+    // 206 Partial Content.
     NSString* range = [response valueForHTTPHeaderField:@"Accept-Ranges"];
-    if (![range isEqualToString:@"bytes"]) {
+    if (range.length && ![range.lowercaseString isEqualToString:@"bytes"]) {
         log(@"Server does not support range requests!");
         return err(@"Server does not support range requests!");
     }

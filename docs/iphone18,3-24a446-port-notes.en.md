@@ -301,15 +301,34 @@ template loading failed before the exploit ran. Allow the known retargetable
 source subtypes (3, 7, 11) and retain the retargeting write to the actual
 profile subtype.
 
-### 7.4 Kernelcache download and cache path
+### 7.4 Kernelcache download, cache path, and fallback
 
-On the first launch the app tried to download the kernelcache and stalled.
-Fix: push the exact `kernelcache.iphone18,3-24A446.im4p` into
+On the first launch the app tried to download the kernelcache and stalled. The
+initial workaround was to push the exact
+`kernelcache.iphone18,3-24A446.im4p` into
 `Library/Caches/Kernelcaches/kernelcache.iphone18,3-24A446.im4p` before
 launching. Pushing a local directory named `Kernelcaches` into an already
 named remote `Library/Caches/Kernelcaches` created a nested
 `Kernelcaches/Kernelcaches` directory and still caused a cache miss; push the
 file directly after the parent directory exists.
+
+Later investigation showed that CDN edges and networks differ in Range
+handling: some edges omit the optional `Accept-Ranges` header on HEAD while
+still serving valid 206 responses to a Range GET.
+`third_party/partial/src/partial.m` previously treated a missing header as no
+Range support. It now rejects only an explicit non-`bytes` declaration, while
+`_getBytesInRange` continues to verify that every response is 206 Partial
+Content.
+
+Target profiles also record exact-build download metadata: `board`,
+`firmwareURL`, `kernelcacheSize`, and `kernelcacheSHA256`. If online firmware
+metadata lookup fails or the downloaded image is invalid, the app retries with
+the profile `firmwareURL` through `libgrabkernel2`'s
+`grab_kernelcache_from_url`, and accepts the file only after validating its
+size and IM4P SHA-256. Known parameters are currently recorded for
+`iphone18,3-24A446` (23,390,449 bytes, SHA-256 `594bb83a...`) and
+`iphone19,2-24A446`; both the primary online lookup and fallback paths have
+been verified on device.
 
 ### 7.5 Static-analysis tooling traps
 

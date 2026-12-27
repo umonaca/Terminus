@@ -282,14 +282,28 @@ subtype 是 10；原校验只接受 7 或目标 subtype，导致 exploit 运行�
 就失败。改为允许已知可 retarget 的 source subtype（3、7、11），并保留将头部
 改写为实际 profile subtype 的逻辑。
 
-### 7.4 kernelcache 下载与缓存路径
+### 7.4 kernelcache 在线下载、缓存路径与 fallback
 
-首次启动时 App 尝试在线下载 kernelcache 并卡住。解决办法是启动前把精确的
-`kernelcache.iphone18,3-24A446.im4p` 推到
-`Library/Caches/Kernelcaches/kernelcache.iphone18,3-24A446.im4p`。如果把
-本地 `Kernelcaches` 目录推到同名的远端 `Library/Caches/Kernelcaches`，
-会生成嵌套的 `Kernelcaches/Kernelcaches`，仍然 cache miss；父目录存在后
-直接推文件即可。
+首次启动曾遇到在线下载停滞；当时通过预推精确
+`kernelcache.iphone18,3-24A446.im4p` 到
+`Library/Caches/Kernelcaches/kernelcache.iphone18,3-24A446.im4p` 绕过。
+如果把本地 `Kernelcaches` 目录推到同名的远端
+`Library/Caches/Kernelcaches`，会生成嵌套的
+`Kernelcaches/Kernelcaches`，仍然 cache miss；父目录存在后直接推文件即可。
+
+后续排查发现不同网络/CDN 边缘节点对 Range 请求的响应不一致：部分边缘节点
+在 HEAD 响应中不返回可选的 `Accept-Ranges` 头，但 Range GET 仍返回 206。
+`third_party/partial/src/partial.m` 原先把缺失该头等同于不支持 Range；现在
+只在服务器明确声明非 `bytes` 时拒绝，并继续由 `_getBytesInRange` 校验每个
+响应都是 206 Partial Content。
+
+目标 profile 还记录精确 build 的下载元数据：`board`、`firmwareURL`、
+`kernelcacheSize`、`kernelcacheSHA256`。在线 firmware 元数据查询失败或
+下载镜像无效时，App 会用 profile 中的 `firmwareURL` 重试（通过
+`libgrabkernel2` 的 `grab_kernelcache_from_url`），并在校验文件大小和
+IM4P SHA-256 后才使用。当前为 `iphone18,3-24A446`（23,390,449 字节，
+SHA-256 `594bb83a...`）和 `iphone19,2-24A446` 记录了已知参数；在线查询和
+fallback 两条路径均已真机验证。
 
 ### 7.5 静态分析工具踩坑
 

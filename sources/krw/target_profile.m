@@ -363,6 +363,14 @@ static const KRWTargetProfile kProfiles[] = {
         .identifier = "iphone18,3-24A446",
         .machine = "iPhone18,3",
         .build = "24A446",
+        .board = "V57AP",
+        .firmwareURL =
+            "https://updates.cdn-apple.com/2026FallFCS/"
+            "052dd27b-a831-4746-b00a-2e6a7f5a5586/"
+            "iPhone18,3_27.0.1_24A446_Restore.ipsw",
+        .kernelcacheSize = 23390449ULL,
+        .kernelcacheSHA256 =
+            "594bb83a240f165b2f7494e442287c4957ac60b45034588cbffaf8bc7b88ae8f",
         .capabilities = KRWCapabilityBootKCRead |
             KRWCapabilityBootKCWrite |
             KRWCapabilityUnalignedBufferIO |
@@ -428,6 +436,11 @@ static const KRWTargetProfile kProfiles[] = {
         .identifier = "iphone19,2-24A446",
         .machine = "iPhone19,2",
         .build = "24A446",
+        .board = "V63AP",
+        .firmwareURL =
+            "https://updates.cdn-apple.com/2026FallFCS/"
+            "8cd333d4-1025-4e89-99a2-1373d2b5bfcb/"
+            "iPhone19%2C2_27.0.1_24A446_Restore.ipsw",
         .capabilities = KRWCapabilityBootKCRead |
             KRWCapabilityBootKCWrite |
             KRWCapabilityUnalignedBufferIO |

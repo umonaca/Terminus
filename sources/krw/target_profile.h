@@ -6,6 +6,13 @@ typedef struct {
     const char *identifier;
     const char *machine;
     const char *build;
+    // Optional exact-build download hints for networks where the online
+    // firmware metadata service or a CDN edge is unavailable or unusual.
+    // Empty/zero values disable the fallback.
+    const char *board;
+    const char *firmwareURL;
+    uint64_t kernelcacheSize;
+    const char *kernelcacheSHA256;
     // Runtime-sealed public API surface for this exact profile.
     uint64_t capabilities;
 

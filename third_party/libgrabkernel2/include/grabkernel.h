@@ -14,6 +14,10 @@
 bool grab_kernelcache(NSString *outPath);
 bool grab_kernelcache_for(NSString *osStr, NSString *build, NSString *modelIdentifier, NSString *boardConfig, NSString *outPath);
 
+// Grab the kernelcache from an explicit restore IPSW URL, bypassing the
+// online firmware metadata lookup.
+bool grab_kernelcache_from_url(NSString *boardConfig, NSString *firmwareURL, NSString *outPath);
+
 // Grab the kernelcache, SPTM and TXM for the current device and save them to outDir
 bool grab_images(NSString *outDir);
 bool grab_images_for(NSString *osStr, NSString *build, NSString *modelIdentifier, NSString *boardConfig, NSString *outDir);

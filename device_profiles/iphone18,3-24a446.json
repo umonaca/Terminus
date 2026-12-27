@@ -38,8 +38,11 @@
     "zero_map_count": 2
   },
   "firmware": {
+    "board": "V57AP",
     "ipsw_sha256": "de6125885921f609bb2e80f85576e03fa5a400ba55d02b8ddaec88a53270316a",
-    "ipsw_url": "https://updates.cdn-apple.com/2026FallFCS/052dd27b-a831-4746-b00a-2e6a7f5a5586/iPhone18,3_27.0.1_24A446_Restore.ipsw"
+    "ipsw_url": "https://updates.cdn-apple.com/2026FallFCS/052dd27b-a831-4746-b00a-2e6a7f5a5586/iPhone18,3_27.0.1_24A446_Restore.ipsw",
+    "kernelcache_im4p_sha256": "594bb83a240f165b2f7494e442287c4957ac60b45034588cbffaf8bc7b88ae8f",
+    "kernelcache_im4p_size": 23390449
   },
   "kernel_sha256": "349c4692a6a85df0d396681f28d2d48dc04b95c6d60df0f94d84501e3d0c57e3",
   "machine": "iPhone18,3",

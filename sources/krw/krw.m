@@ -1064,10 +1064,36 @@ static void KSLideLogToContext(void *opaque, const char *message) {
     return nil;
 }
 
+- (BOOL)validateDownloadedKernelcacheAtURL:(NSURL *)url {
+    NSNumber *size = nil;
+    [url getResourceValue:&size forKey:NSURLFileSizeKey error:nil];
+    if (size.unsignedLongLongValue < (1ULL << 20)) return NO;
+    if (_profile->kernelcacheSize &&
+        size.unsignedLongLongValue != _profile->kernelcacheSize) {
+        [self emit:[NSString stringWithFormat:
+            @"KASLR KERNELCACHE size mismatch expected=%llu actual=%llu",
+            _profile->kernelcacheSize, size.unsignedLongLongValue]];
+        return NO;
+    }
+    if (_profile->kernelcacheSHA256 && _profile->kernelcacheSHA256[0]) {
+        NSData *data = [NSData dataWithContentsOfURL:url
+            options:NSDataReadingMappedIfSafe error:nil];
+        NSString *digest = data ? SHA256(data) : @"";
+        if (![digest isEqualToString:@(_profile->kernelcacheSHA256)]) {
+            [self emit:@"KASLR KERNELCACHE checksum mismatch"];
+            return NO;
+        }
+    }
+    return YES;
+}
+
 - (BOOL)downloadKernelcacheToURL:(NSURL *)url
                          machine:(NSString *)machine
                            build:(NSString *)build {
     NSString *board = SysctlString("hw.target");
+    if (!board.length && _profile->board && _profile->board[0]) {
+        board = @(_profile->board);
+    }
     if (!board.length) {
         [self emit:@"KASLR KERNELCACHE download unavailable: hw.target is hidden"];
         return NO;
@@ -1079,9 +1105,17 @@ static void KSLideLogToContext(void *opaque, const char *message) {
         machine, build, board]];
     [[NSFileManager defaultManager] removeItemAtURL:url error:nil];
     BOOL downloaded = grab_kernelcache_for(os, build, machine, board, url.path);
+    BOOL valid = downloaded && [self validateDownloadedKernelcacheAtURL:url];
+    if (!valid && _profile->firmwareURL && _profile->firmwareURL[0]) {
+        [self emit:@"KASLR KERNELCACHE online lookup failed or image invalid; trying profile firmware URL"];
+        [[NSFileManager defaultManager] removeItemAtURL:url error:nil];
+        downloaded = grab_kernelcache_from_url(board,
+            @(_profile->firmwareURL), url.path);
+        valid = downloaded && [self validateDownloadedKernelcacheAtURL:url];
+    }
     NSNumber *size = nil;
     [url getResourceValue:&size forKey:NSURLFileSizeKey error:nil];
-    if (!downloaded || size.unsignedLongLongValue < (1ULL << 20)) {
+    if (!valid || size.unsignedLongLongValue < (1ULL << 20)) {
         [[NSFileManager defaultManager] removeItemAtURL:url error:nil];
         [self emit:@"KASLR KERNELCACHE download failed"];
         return NO;

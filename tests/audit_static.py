@@ -41,6 +41,12 @@ def main() -> None:
     ):
         assert f'"{machine}"' in profiles
         assert f'"{build}"' in profiles
+    profile_header = read(KRW / "target_profile.h")
+    assert "firmwareURL" in profile_header
+    assert "kernelcacheSHA256" in profile_header
+    assert 'iPhone18,3_27.0.1_24A446_Restore.ipsw' in profiles
+    assert '594bb83a240f165b2f7494e442287c4957ac60b45034588cbffaf8bc7b88ae8f' in profiles
+    assert 'iPhone19%2C2_27.0.1_24A446_Restore.ipsw' in profiles
 
     public = read(KRW / "krw.h")
     private = read(KRW / "krw_internal.h")
@@ -76,6 +82,15 @@ def main() -> None:
     assert "return UsesH12NativeReadCarrier(_profile);" in engine
     assert '#import "kaslr_slide.h"' in engine
     assert "kslide_resolve(" in engine
+    assert "grab_kernelcache_from_url" in engine
+    assert "trying profile firmware URL" in engine
+    assert "KASLR KERNELCACHE checksum mismatch" in engine
+    grabkernel_header = read(ROOT / "third_party" / "libgrabkernel2"
+                             / "include" / "grabkernel.h")
+    assert "grab_kernelcache_from_url" in grabkernel_header
+    partial = read(ROOT / "third_party" / "partial" / "src" / "partial.m")
+    assert ('if (range.length && ![range.lowercaseString '
+            'isEqualToString:@"bytes"])') in partial
     assert "https://x.com/ecc521" in readme
     assert "ecdsa521" not in readme
     assert "https://github.com/alfiecg24/libgrabkernel2" in readme
