@@ -124,6 +124,12 @@ void RemoteCallRun(void (^phase)(DemoPhase))
         report(DemoPhaseKASLR);
         int status = krw_init(^(NSString *line) {
             DemoLog(line);
+            if ([line containsString:@"KASLR KERNELCACHE downloading"]) {
+                report(DemoPhaseDownloading);
+            } else if ([line containsString:@"KASLR KERNELCACHE cache READY"] ||
+                       [line containsString:@"KASLR DISCLOSURE starting"]) {
+                report(DemoPhaseKASLR);
+            }
             if ([line containsString:@"KASLR RESOLVED"] ||
                 [line containsString:@"KASLR CACHE HIT"]) {
                 report(DemoPhaseExploit);

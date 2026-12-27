@@ -47,6 +47,13 @@ def main() -> None:
     assert "RCDemoTargetUnsupported" in runner
     assert "krw_duo_remote_call" in runner
     assert "bulk_session.open" in lease
+    view = read(APP / "content_view.swift")
+    header = read(APP / "bridging_header.h")
+    assert "case downloading = 9" in view
+    assert 'return "downloading kernelcache..."' in view
+    assert r"Downloading the required kernelcache.\nKeep the app open." in view
+    assert "DemoPhaseDownloading = 9" in header
+    assert "report(DemoPhaseDownloading)" in runner
 
     duo = read(APP / "remotecall" / "duo_milestone.m")
     offsets = read(APP / "remotecall" / "offsets_24a94425.h")

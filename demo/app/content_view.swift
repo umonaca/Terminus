@@ -12,6 +12,7 @@ struct ContentView: View {
         case failed = 6
         case remote2 = 7       // remotecall'ing... (2/3)
         case remote3 = 8       // remotecall'ing... (3/3)
+        case downloading = 9    // downloading kernelcache...
     }
 
     @State private var phase: Phase = .idle
@@ -26,6 +27,7 @@ struct ContentView: View {
         case .remote: return "remotecalling... (1/3)"
         case .remote2: return "remotecalling... (2/3)"
         case .remote3: return "remotecalling... (3/3)"
+        case .downloading: return "downloading kernelcache..."
         case .done: return "done!"
         }
     }
@@ -52,6 +54,13 @@ struct ContentView: View {
             }
             .buttonStyle(.plain)
             .disabled(!isEnabled)
+            if phase == .downloading {
+                Text("Downloading the required kernelcache.\nKeep the app open.")
+                    .font(.footnote)
+                    .foregroundColor(.secondary)
+                    .multilineTextAlignment(.center)
+                    .padding(.top, 8)
+            }
             Spacer()
         }
         .navigationTitle(appName)
