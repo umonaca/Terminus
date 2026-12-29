@@ -40,6 +40,16 @@ def main() -> None:
     kernel_layout = read(ROOT / "sources" / "kaslr" / "kernel_layout.c")
     project = read(ROOT / "Terminus.xcodeproj" / "project.pbxproj")
     runtime = "".join(read(path) for path in KRW.glob("*.m"))
+    krw_source = read(KRW / "krw.m")
+    internal = read(KRW / "krw_internal.h")
+    sdk_compat = read(KRW / "krw_sdk_compat.h")
+    grab_header = read(
+        ROOT / "third_party" / "libgrabkernel2" / "include" / "grabkernel.h")
+    grab_source = read(
+        ROOT / "third_party" / "libgrabkernel2" / "src" / "grabkernel.m")
+    partial_source = read(
+        ROOT / "third_party" / "partial" / "src" / "partial.m")
+    ignore = read(ROOT / ".gitignore")
 
     assert public.count("FOUNDATION_EXPORT") == 7
     assert all(name in public for name in (
@@ -75,6 +85,43 @@ def main() -> None:
     assert "vaBits == 42 ? UINT64_C(0x3f)" in socket
     assert "raw & tagMask" in socket
     assert "addressPrefix == 0xfffffe" in target
+
+    # Xcode 26.3 / iPhoneOS 26.2 SDK compatibility: the shared shim must be
+    # imported before any KRW source includes the Mach host statistics header.
+    assert internal.startswith('#import "krw_sdk_compat.h"')
+    assert "__IPHONE_OS_VERSION_MAX_ALLOWED < 270000" in sdk_compat
+    assert "#define HOST_VM_INFO64_COUNT 0x68" in sdk_compat
+    assert "vm_statistics64_data_t" in sdk_compat
+
+    # Kernelcache download fallback: exact-build acquisition hints only.
+    assert "KRWKernelcacheDownloadFallback" in krw_source
+    assert "KRWKernelcacheDownloadFallback" not in target + transport
+    assert "grab_kernelcache_from_url" in grab_header
+    assert "grab_kernelcache_from_url" in grab_source
+    assert "grab_kernelcache_from_url" in krw_source
+    assert "KASLR downloading exact %@/%@ kernelcache (board=%@)" in krw_source
+    assert "KASLR kernelcache online lookup failed or image invalid; trying fallback firmware URL" in krw_source
+    assert "KASLR kernelcache checksum mismatch" in krw_source
+    assert "KASLR kernelcache download failed" in krw_source
+    assert "caseInsensitiveCompare:@(fallback->machine)" in krw_source
+    for value in (
+        '"iPhone18,3"', '"24A446"', '"V57AP"',
+        '"https://updates.cdn-apple.com/2026FallFCS/"',
+        "iPhone18,3_27.0.1_24A446_Restore.ipsw",
+        "23390449ULL",
+        "594bb83a240f165b2f7494e442287c4957ac60b45034588cbffaf8bc7b88ae8f",
+        '"iPhone19,2"', '"V63AP"',
+        "iPhone19%2C2_27.0.1_24A446_Restore.ipsw",
+    ):
+        assert value in krw_source, value
+
+    # CDN/proxy Accept-Ranges omission must not reject a valid HTTP 206 flow.
+    assert 'if (range.length && ![range.lowercaseString isEqualToString:@"bytes"])' in partial_source
+    assert "if (response.statusCode != 206)" in partial_source
+
+    # Local agent instruction files stay untracked.
+    assert "/AGENTS.md" in ignore
+    assert "/CLAUDE.md" in ignore
 
     with tempfile.TemporaryDirectory(prefix="terminus-layout-tests-") as temp:
         binary = Path(temp) / "runtime-layout-tests"

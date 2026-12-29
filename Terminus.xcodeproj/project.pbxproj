@@ -94,6 +94,7 @@
 		A2000000000000000000004D /* read_s9_template.hwx */ = {isa = PBXFileReference; lastKnownFileType = file; path = read_s9_template.hwx; sourceTree = "<group>"; };
 		A2000000000000000000004E /* zero_s6_template.hwx */ = {isa = PBXFileReference; lastKnownFileType = file; path = zero_s6_template.hwx; sourceTree = "<group>"; };
 		A2000000000000000000004F /* zero_s9_template.hwx */ = {isa = PBXFileReference; lastKnownFileType = file; path = zero_s9_template.hwx; sourceTree = "<group>"; };
+		A200000000000000000000F1 /* krw_sdk_compat.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = krw_sdk_compat.h; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -138,6 +139,7 @@
 				A20000000000000000000018 /* krw_private.h */,
 				A20000000000000000000042 /* krw_api_internal.h */,
 				A20000000000000000000017 /* krw_internal.h */,
+				A200000000000000000000F1 /* krw_sdk_compat.h */,
 				A20000000000000000000002 /* krw.m */,
 				A20000000000000000000045 /* krw_ane_read.m */,
 				A20000000000000000000046 /* krw_ane_write.m */,

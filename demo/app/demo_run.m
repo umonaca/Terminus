@@ -226,8 +226,17 @@ void RemoteCallRun(void (^phase)(DemoPhase))
         report(DemoPhaseKASLR);
         int status = krw_init(^(NSString *line) {
             DemoLog(line);
-            if ([line containsString:@"KASLR RESOLVED"] ||
-                [line containsString:@"KASLR CACHE HIT"]) {
+            if ([line containsString:@"KASLR downloading exact"]) {
+                report(DemoPhaseDownloading);
+            } else if ([line containsString:@"KASLR exact-build kernelcache ready"] ||
+                       [line containsString:@"KASLR using cached exact-build kernelcache"] ||
+                       [line containsString:@"KASLR using bundled exact-build kernelcache"] ||
+                       [line containsString:@"KASLR cached kernelcache rejected"] ||
+                       [line containsString:@"KASLR disclosure and target derivation starting"]) {
+                report(DemoPhaseKASLR);
+            }
+            if ([line containsString:@"KASLR resolved; preparing kernel access"] ||
+                [line containsString:@"KASLR and derived target cache accepted"]) {
                 report(DemoPhaseExploit);
             }
         });

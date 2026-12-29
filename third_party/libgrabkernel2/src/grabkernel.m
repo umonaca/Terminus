@@ -188,6 +188,15 @@ bool grab_kernelcache_for(NSString *osStr, NSString *build, NSString *modelIdent
     return download_kernelcache_for(boardconfig, firmwareURL, isOTA, outPath);
 }
 
+bool grab_kernelcache_from_url(NSString *boardconfig, NSString *firmwareURL, NSString *outPath) {
+    if (!boardconfig.length || !firmwareURL.length || !outPath.length) {
+        ERRLOG("Missing URL fallback parameters!\n");
+        return false;
+    }
+
+    return download_kernelcache_for(boardconfig, firmwareURL, false, outPath);
+}
+
 bool grab_kernelcache(NSString *outPath) {
     bool isOTA = NO;
     NSString *firmwareURL = getFirmwareURL(&isOTA);

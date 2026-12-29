@@ -1,3 +1,4 @@
+#import "krw_sdk_compat.h"
 #import "krw.h"
 #import "hwx_layout.h"
 #import "krw_util.h"

@@ -45,6 +45,54 @@
 		A10000000000000000000034 /* krw_ane_write.m in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000057 /* krw_ane_write.m */; };
 		A10000000000000000000035 /* krw_util.m in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000059 /* krw_util.m */; };
 		A10000000000000000000036 /* kernel_layout.c in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000005B /* kernel_layout.c */; };
+		A10000000000000000000037 /* read_h13_template.hwx in Resources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000005C /* read_h13_template.hwx */; };
+		A10000000000000000000038 /* read_s6_template.hwx in Resources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000005D /* read_s6_template.hwx */; };
+		A10000000000000000000039 /* read_s9_template.hwx in Resources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000005E /* read_s9_template.hwx */; };
+		A1000000000000000000003A /* zero_s6_template.hwx in Resources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000005F /* zero_s6_template.hwx */; };
+		A1000000000000000000003B /* zero_s9_template.hwx in Resources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000060 /* zero_s9_template.hwx */; };
+		B10000000000000000000001 /* demo_run.m in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000001 /* demo_run.m */; };
+		B10000000000000000000002 /* demo_target.m in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000042 /* demo_target.m */; };
+		B10000000000000000000003 /* bulk_session_lease.m in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000044 /* bulk_session_lease.m */; };
+		B10000000000000000000004 /* krw.m in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000002 /* krw.m */; };
+		B10000000000000000000005 /* krw_ane_read.m in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000056 /* krw_ane_read.m */; };
+		B10000000000000000000006 /* krw_ane_write.m in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000057 /* krw_ane_write.m */; };
+		B10000000000000000000007 /* krw_bulk.m in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000055 /* krw_bulk.m */; };
+		B10000000000000000000008 /* krw_socket.m in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000054 /* krw_socket.m */; };
+		B10000000000000000000009 /* krw_util.m in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000059 /* krw_util.m */; };
+		B1000000000000000000000A /* hwx_layout.m in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000032 /* hwx_layout.m */; };
+		B1000000000000000000000B /* krw_api.m in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000016 /* krw_api.m */; };
+		B1000000000000000000000C /* krw_private.m in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000019 /* krw_private.m */; };
+		B1000000000000000000000D /* transport.m in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000003 /* transport.m */; };
+		B1000000000000000000000E /* kaslr_slide.c in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000045 /* kaslr_slide.c */; };
+		B1000000000000000000000F /* kernel_layout.c in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000005B /* kernel_layout.c */; };
+		B10000000000000000000010 /* leak.c in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000048 /* leak.c */; };
+		B10000000000000000000011 /* appledb.m in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000004A /* appledb.m */; };
+		B10000000000000000000012 /* grabkernel.m in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000004B /* grabkernel.m */; };
+		B10000000000000000000013 /* utils.m in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000004C /* utils.m */; };
+		B10000000000000000000014 /* partial.m in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000050 /* partial.m */; };
+		B10000000000000000000015 /* target.m in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000011 /* target.m */; };
+		B10000000000000000000016 /* rc_compat.m in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000034 /* rc_compat.m */; };
+		B10000000000000000000017 /* remotecall.m in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000036 /* remotecall.m */; };
+		B10000000000000000000018 /* duo_milestone.m in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000003D /* duo_milestone.m */; };
+		B10000000000000000000019 /* duo_worker_io.m in Sources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000003F /* duo_worker_io.m */; };
+		B1000000000000000000001A /* demo_app.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000038 /* demo_app.swift */; };
+		B1000000000000000000001B /* content_view.swift in Sources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000039 /* content_view.swift */; };
+		B1000000000000000000001C /* UIKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000C /* UIKit.framework */; };
+		B1000000000000000000001D /* IOKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000D /* IOKit.framework */; };
+		B1000000000000000000001E /* read_template.hwx in Resources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000009 /* read_template.hwx */; };
+		B1000000000000000000001F /* write_max_template.hwx in Resources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000A /* write_max_template.hwx */; };
+		B10000000000000000000020 /* write_exact6_template.hwx in Resources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000F /* write_exact6_template.hwx */; };
+		B10000000000000000000021 /* zero_template.hwx in Resources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000000B /* zero_template.hwx */; };
+		B10000000000000000000022 /* read_h12_template.hwx in Resources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000002F /* read_h12_template.hwx */; };
+		B10000000000000000000023 /* zero_h12_template.hwx in Resources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000002E /* zero_h12_template.hwx */; };
+		B10000000000000000000024 /* zero_h18_template.hwx in Resources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000015 /* zero_h18_template.hwx */; };
+		B10000000000000000000025 /* read_h13_template.hwx in Resources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000005C /* read_h13_template.hwx */; };
+		B10000000000000000000026 /* read_s6_template.hwx in Resources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000005D /* read_s6_template.hwx */; };
+		B10000000000000000000027 /* read_s9_template.hwx in Resources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000005E /* read_s9_template.hwx */; };
+		B10000000000000000000028 /* zero_s6_template.hwx in Resources */ = {isa = PBXBuildFile; fileRef = A2000000000000000000005F /* zero_s6_template.hwx */; };
+		B10000000000000000000029 /* zero_s9_template.hwx in Resources */ = {isa = PBXBuildFile; fileRef = A20000000000000000000060 /* zero_s9_template.hwx */; };
+		B1000000000000000000002A /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000003 /* Assets.xcassets */; };
+		B1000000000000000000002B /* revealer_squircle.png in Resources */ = {isa = PBXBuildFile; fileRef = B20000000000000000000004 /* revealer_squircle.png */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
@@ -113,6 +161,16 @@
 		A20000000000000000000059 /* krw_util.m */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.objc; path = krw_util.m; sourceTree = "<group>"; };
 		A2000000000000000000005A /* kernel_layout.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = kernel_layout.h; sourceTree = "<group>"; };
 		A2000000000000000000005B /* kernel_layout.c */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.c; path = kernel_layout.c; sourceTree = "<group>"; };
+		A2000000000000000000005C /* read_h13_template.hwx */ = {isa = PBXFileReference; lastKnownFileType = file; path = read_h13_template.hwx; sourceTree = "<group>"; };
+		A2000000000000000000005D /* read_s6_template.hwx */ = {isa = PBXFileReference; lastKnownFileType = file; path = read_s6_template.hwx; sourceTree = "<group>"; };
+		A2000000000000000000005E /* read_s9_template.hwx */ = {isa = PBXFileReference; lastKnownFileType = file; path = read_s9_template.hwx; sourceTree = "<group>"; };
+		A2000000000000000000005F /* zero_s6_template.hwx */ = {isa = PBXFileReference; lastKnownFileType = file; path = zero_s6_template.hwx; sourceTree = "<group>"; };
+		A20000000000000000000060 /* zero_s9_template.hwx */ = {isa = PBXFileReference; lastKnownFileType = file; path = zero_s9_template.hwx; sourceTree = "<group>"; };
+		B20000000000000000000001 /* Chiikawa.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Chiikawa.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		B20000000000000000000002 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		B20000000000000000000003 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		B20000000000000000000004 /* revealer_squircle.png */ = {isa = PBXFileReference; lastKnownFileType = image.png; path = revealer_squircle.png; sourceTree = "<group>"; };
+		A200000000000000000000F1 /* krw_sdk_compat.h */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.c.h; path = krw_sdk_compat.h; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -122,6 +180,15 @@
 			files = (
 				A10000000000000000000008 /* UIKit.framework in Frameworks */,
 				A10000000000000000000009 /* IOKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B30000000000000000000002 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B1000000000000000000001C /* UIKit.framework in Frameworks */,
+				B1000000000000000000001D /* IOKit.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -160,6 +227,7 @@
 				A20000000000000000000036 /* remotecall.m */,
 				A2000000000000000000003A /* Assets.xcassets */,
 				A2000000000000000000003B /* revealer_squircle.png */,
+				B40000000000000000000001 /* chiikawa */,
 			);
 			path = app;
 			sourceTree = "<group>";
@@ -171,6 +239,7 @@
 				A20000000000000000000018 /* krw_private.h */,
 				A20000000000000000000053 /* krw_api_internal.h */,
 				A20000000000000000000017 /* krw_internal.h */,
+				A200000000000000000000F1 /* krw_sdk_compat.h */,
 				A20000000000000000000002 /* krw.m */,
 				A20000000000000000000056 /* krw_ane_read.m */,
 				A20000000000000000000057 /* krw_ane_write.m */,
@@ -230,6 +299,11 @@
 				A2000000000000000000002F /* read_h12_template.hwx */,
 				A2000000000000000000002E /* zero_h12_template.hwx */,
 				A20000000000000000000015 /* zero_h18_template.hwx */,
+				A2000000000000000000005C /* read_h13_template.hwx */,
+				A2000000000000000000005D /* read_s6_template.hwx */,
+				A2000000000000000000005E /* read_s9_template.hwx */,
+				A2000000000000000000005F /* zero_s6_template.hwx */,
+				A20000000000000000000060 /* zero_s9_template.hwx */,
 			);
 			path = ../resources;
 			sourceTree = "<group>";
@@ -247,6 +321,7 @@
 			isa = PBXGroup;
 			children = (
 				A2000000000000000000000E /* Demo.app */,
+				B20000000000000000000001 /* Chiikawa.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -261,6 +336,16 @@
 				A2000000000000000000003F /* duo_worker_io.m */,
 			);
 			path = remotecall;
+			sourceTree = "<group>";
+		};
+		B40000000000000000000001 /* chiikawa */ = {
+			isa = PBXGroup;
+			children = (
+				B20000000000000000000002 /* Info.plist */,
+				B20000000000000000000003 /* Assets.xcassets */,
+				B20000000000000000000004 /* revealer_squircle.png */,
+			);
+			path = chiikawa;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -283,6 +368,23 @@
 			productReference = A2000000000000000000000E /* Demo.app */;
 			productType = "com.apple.product-type.application";
 		};
+		B50000000000000000000001 /* Chiikawa */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = B60000000000000000000001 /* Build configuration list for PBXNativeTarget "Chiikawa" */;
+			buildPhases = (
+				B30000000000000000000001 /* Sources */,
+				B30000000000000000000002 /* Frameworks */,
+				B30000000000000000000003 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = Chiikawa;
+			productName = Chiikawa;
+			productReference = B20000000000000000000001 /* Chiikawa.app */;
+			productType = "com.apple.product-type.application";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -293,6 +395,9 @@
 				LastUpgradeCheck = 2720;
 				TargetAttributes = {
 					A50000000000000000000001 = {
+						CreatedOnToolsVersion = 27.2;
+					};
+					B50000000000000000000001 = {
 						CreatedOnToolsVersion = 27.2;
 					};
 				};
@@ -311,6 +416,7 @@
 			projectRoot = "";
 			targets = (
 				A50000000000000000000001 /* Demo */,
+				B50000000000000000000001 /* Chiikawa */,
 			);
 		};
 /* End PBXProject section */
@@ -327,8 +433,34 @@
 				A1000000000000000000001E /* read_h12_template.hwx in Resources */,
 				A1000000000000000000001D /* zero_h12_template.hwx in Resources */,
 				A1000000000000000000000D /* zero_h18_template.hwx in Resources */,
+				A10000000000000000000037 /* read_h13_template.hwx in Resources */,
+				A10000000000000000000038 /* read_s6_template.hwx in Resources */,
+				A10000000000000000000039 /* read_s9_template.hwx in Resources */,
+				A1000000000000000000003A /* zero_s6_template.hwx in Resources */,
+				A1000000000000000000003B /* zero_s9_template.hwx in Resources */,
 				A10000000000000000000025 /* Assets.xcassets in Resources */,
 				A10000000000000000000026 /* revealer_squircle.png in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B30000000000000000000003 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B1000000000000000000001E /* read_template.hwx in Resources */,
+				B1000000000000000000001F /* write_max_template.hwx in Resources */,
+				B10000000000000000000020 /* write_exact6_template.hwx in Resources */,
+				B10000000000000000000021 /* zero_template.hwx in Resources */,
+				B10000000000000000000022 /* read_h12_template.hwx in Resources */,
+				B10000000000000000000023 /* zero_h12_template.hwx in Resources */,
+				B10000000000000000000024 /* zero_h18_template.hwx in Resources */,
+				B10000000000000000000025 /* read_h13_template.hwx in Resources */,
+				B10000000000000000000026 /* read_s6_template.hwx in Resources */,
+				B10000000000000000000027 /* read_s9_template.hwx in Resources */,
+				B10000000000000000000028 /* zero_s6_template.hwx in Resources */,
+				B10000000000000000000029 /* zero_s9_template.hwx in Resources */,
+				B1000000000000000000002A /* Assets.xcassets in Resources */,
+				B1000000000000000000002B /* revealer_squircle.png in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -366,6 +498,40 @@
 				A10000000000000000000028 /* duo_worker_io.m in Sources */,
 				A10000000000000000000023 /* demo_app.swift in Sources */,
 				A10000000000000000000024 /* content_view.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		B30000000000000000000001 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B10000000000000000000001 /* demo_run.m in Sources */,
+				B10000000000000000000002 /* demo_target.m in Sources */,
+				B10000000000000000000003 /* bulk_session_lease.m in Sources */,
+				B10000000000000000000004 /* krw.m in Sources */,
+				B10000000000000000000005 /* krw_ane_read.m in Sources */,
+				B10000000000000000000006 /* krw_ane_write.m in Sources */,
+				B10000000000000000000007 /* krw_bulk.m in Sources */,
+				B10000000000000000000008 /* krw_socket.m in Sources */,
+				B10000000000000000000009 /* krw_util.m in Sources */,
+				B1000000000000000000000A /* hwx_layout.m in Sources */,
+				B1000000000000000000000B /* krw_api.m in Sources */,
+				B1000000000000000000000C /* krw_private.m in Sources */,
+				B1000000000000000000000D /* transport.m in Sources */,
+				B1000000000000000000000E /* kaslr_slide.c in Sources */,
+				B1000000000000000000000F /* kernel_layout.c in Sources */,
+				B10000000000000000000010 /* leak.c in Sources */,
+				B10000000000000000000011 /* appledb.m in Sources */,
+				B10000000000000000000012 /* grabkernel.m in Sources */,
+				B10000000000000000000013 /* utils.m in Sources */,
+				B10000000000000000000014 /* partial.m in Sources */,
+				B10000000000000000000015 /* target.m in Sources */,
+				B10000000000000000000016 /* rc_compat.m in Sources */,
+				B10000000000000000000017 /* remotecall.m in Sources */,
+				B10000000000000000000018 /* duo_milestone.m in Sources */,
+				B10000000000000000000019 /* duo_worker_io.m in Sources */,
+				B1000000000000000000001A /* demo_app.swift in Sources */,
+				B1000000000000000000001B /* content_view.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -472,6 +638,74 @@
 			};
 			name = Release;
 		};
+		B70000000000000000000001 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = arm64e;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/App",
+					"$(SRCROOT)/../sources/krw",
+					"$(SRCROOT)/../sources/kaslr",
+					"$(SRCROOT)/../third_party/libgrabkernel2/include",
+					"$(SRCROOT)/../third_party/partial/include",
+				);
+				INFOPLIST_FILE = app/chiikawa/Info.plist;
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-lcompression",
+					"-lz",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = moe.jabberwocky.chiikawa;
+				PRODUCT_NAME = Chiikawa;
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				SWIFT_OBJC_BRIDGING_HEADER = "app/bridging_header.h";
+				SWIFT_VERSION = 5.0;
+				SUPPORTED_PLATFORMS = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		B70000000000000000000002 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ARCHS = arm64e;
+				CODE_SIGN_IDENTITY = "Apple Development";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = NO;
+				HEADER_SEARCH_PATHS = (
+					"$(SRCROOT)/App",
+					"$(SRCROOT)/../sources/krw",
+					"$(SRCROOT)/../sources/kaslr",
+					"$(SRCROOT)/../third_party/libgrabkernel2/include",
+					"$(SRCROOT)/../third_party/partial/include",
+				);
+				INFOPLIST_FILE = app/chiikawa/Info.plist;
+				MARKETING_VERSION = 1.0;
+				OTHER_LDFLAGS = (
+					"$(inherited)",
+					"-lcompression",
+					"-lz",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = moe.jabberwocky.chiikawa;
+				PRODUCT_NAME = Chiikawa;
+				PROVISIONING_PROFILE_SPECIFIER = "";
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				SWIFT_OBJC_BRIDGING_HEADER = "app/bridging_header.h";
+				SWIFT_VERSION = 5.0;
+				SUPPORTED_PLATFORMS = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -489,6 +723,15 @@
 			buildConfigurations = (
 				A70000000000000000000003 /* Debug */,
 				A70000000000000000000004 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		B60000000000000000000001 /* Build configuration list for PBXNativeTarget "Chiikawa" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B70000000000000000000001 /* Debug */,
+				B70000000000000000000002 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;

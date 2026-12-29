@@ -7,3 +7,7 @@ __pycache__/
 *.py[cod]
 tools/**/build/
 tools/model_building/inspect_desc_extended
+
+# Local agent instructions
+/AGENTS.md
+/CLAUDE.md

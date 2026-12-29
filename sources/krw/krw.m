@@ -79,6 +79,60 @@ static NSString *SysctlString(const char *name) {
                                   encoding:NSUTF8StringEncoding];
 }
 
+typedef struct {
+    const char *machine;
+    const char *build;
+    const char *board;
+    const char *firmwareURL;
+    uint64_t kernelcacheSize;
+    const char *kernelcacheSHA256;
+} KRWKernelcacheDownloadFallback;
+
+// Optional exact-build download hints for networks where the online firmware
+// metadata service or a CDN edge is unavailable or unusual. These values are
+// used only for kernelcache acquisition and never select a kernel layout.
+static const KRWKernelcacheDownloadFallback kKernelcacheDownloadFallbacks[] = {
+    {
+        "iPhone18,3",
+        "24A446",
+        "V57AP",
+        "https://updates.cdn-apple.com/2026FallFCS/"
+        "052dd27b-a831-4746-b00a-2e6a7f5a5586/"
+        "iPhone18,3_27.0.1_24A446_Restore.ipsw",
+        23390449ULL,
+        "594bb83a240f165b2f7494e442287c4957ac60b45034588cbffaf8bc7b88ae8f",
+    },
+    {
+        "iPhone19,2",
+        "24A446",
+        "V63AP",
+        "https://updates.cdn-apple.com/2026FallFCS/"
+        "8cd333d4-1025-4e89-99a2-1373d2b5bfcb/"
+        "iPhone19%2C2_27.0.1_24A446_Restore.ipsw",
+        0,
+        NULL,
+    },
+};
+
+static const KRWKernelcacheDownloadFallback *
+KernelcacheDownloadFallbackFor(NSString *machine, NSString *build) {
+    if (!machine.length || !build.length) return NULL;
+    for (size_t index = 0;
+         index < sizeof(kKernelcacheDownloadFallbacks) /
+             sizeof(kKernelcacheDownloadFallbacks[0]);
+         ++index) {
+        const KRWKernelcacheDownloadFallback *fallback =
+            &kKernelcacheDownloadFallbacks[index];
+        if ([machine caseInsensitiveCompare:@(fallback->machine)] ==
+                NSOrderedSame &&
+            [build caseInsensitiveCompare:@(fallback->build)] ==
+                NSOrderedSame) {
+            return fallback;
+        }
+    }
+    return NULL;
+}
+
 static NSString *CanonicalUUIDString(NSString *candidate) {
     if (![candidate isKindOfClass:NSString.class] || !candidate.length) return nil;
     NSUUID *uuid = [[NSUUID alloc] initWithUUIDString:candidate];
@@ -448,10 +502,42 @@ static void KSLideLogToContext(void *opaque, const char *message) {
     return nil;
 }
 
+- (BOOL)validateDownloadedKernelcacheAtURL:(NSURL *)url
+                                  fallback:
+                                      (const KRWKernelcacheDownloadFallback *)
+                                          fallback {
+    NSNumber *size = nil;
+    [url getResourceValue:&size forKey:NSURLFileSizeKey error:nil];
+    if (size.unsignedLongLongValue < (1ULL << 20)) return NO;
+    if (fallback && fallback->kernelcacheSize &&
+        size.unsignedLongLongValue != fallback->kernelcacheSize) {
+        [self emit:[NSString stringWithFormat:
+            @"KASLR kernelcache size mismatch expected=%llu actual=%llu",
+            fallback->kernelcacheSize, size.unsignedLongLongValue]];
+        return NO;
+    }
+    if (fallback && fallback->kernelcacheSHA256 &&
+        fallback->kernelcacheSHA256[0]) {
+        NSData *data = [NSData dataWithContentsOfURL:url
+            options:NSDataReadingMappedIfSafe error:nil];
+        NSString *digest = data ? SHA256(data) : @"";
+        if (![digest isEqualToString:@(fallback->kernelcacheSHA256)]) {
+            [self emit:@"KASLR kernelcache checksum mismatch"];
+            return NO;
+        }
+    }
+    return YES;
+}
+
 - (BOOL)downloadKernelcacheToURL:(NSURL *)url
                          machine:(NSString *)machine
                            build:(NSString *)build {
     NSString *board = SysctlString("hw.target");
+    const KRWKernelcacheDownloadFallback *fallback =
+        KernelcacheDownloadFallbackFor(machine, build);
+    if (!board.length && fallback && fallback->board && fallback->board[0]) {
+        board = @(fallback->board);
+    }
     if (!board.length) {
         [self emit:@"KASLR kernelcache download unavailable: hw.target is hidden"];
         return NO;
@@ -463,9 +549,20 @@ static void KSLideLogToContext(void *opaque, const char *message) {
         machine, build, board]];
     [[NSFileManager defaultManager] removeItemAtURL:url error:nil];
     BOOL downloaded = grab_kernelcache_for(os, build, machine, board, url.path);
+    BOOL valid = downloaded &&
+        [self validateDownloadedKernelcacheAtURL:url fallback:fallback];
+    if (!valid && fallback && fallback->firmwareURL &&
+        fallback->firmwareURL[0]) {
+        [self emit:@"KASLR kernelcache online lookup failed or image invalid; trying fallback firmware URL"];
+        [[NSFileManager defaultManager] removeItemAtURL:url error:nil];
+        downloaded = grab_kernelcache_from_url(board,
+            @(fallback->firmwareURL), url.path);
+        valid = downloaded &&
+            [self validateDownloadedKernelcacheAtURL:url fallback:fallback];
+    }
     NSNumber *size = nil;
     [url getResourceValue:&size forKey:NSURLFileSizeKey error:nil];
-    if (!downloaded || size.unsignedLongLongValue < (1ULL << 20)) {
+    if (!valid || size.unsignedLongLongValue < (1ULL << 20)) {
         [[NSFileManager defaultManager] removeItemAtURL:url error:nil];
         [self emit:@"KASLR kernelcache download failed"];
         return NO;

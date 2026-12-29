@@ -34,6 +34,57 @@ def main() -> None:
     assert "krw_bulk.m in Sources" in project
     assert "krw_util.m in Sources" in project
     assert (KRW / "krw.m").is_file()
+    assert "krw_sdk_compat.h" in project
+    assert "krw_sdk_compat.h" in (ROOT.parent / "Terminus.xcodeproj" /
+                                  "project.pbxproj").read_text()
+    assert (KRW / "krw_sdk_compat.h").is_file()
+
+    # Chiikawa target mirrors every upstream source and all sealed templates,
+    # while keeping its own Info.plist, icon catalog and overlay image.
+    assert "PRODUCT_BUNDLE_IDENTIFIER = moe.jabberwocky.chiikawa;" in project
+    assert "PRODUCT_NAME = Chiikawa;" in project
+    assert "name = Chiikawa;" in project
+    assert "B20000000000000000000001 /* Chiikawa.app */" in project
+    assert "INFOPLIST_FILE = app/chiikawa/Info.plist;" in project
+    assert "path = chiikawa;" in project
+    assert "B20000000000000000000003 /* Assets.xcassets */" in project
+    assert "B20000000000000000000004 /* revealer_squircle.png */" in project
+    for source in ("krw.m", "krw_ane_read.m", "krw_ane_write.m", "krw_bulk.m",
+                   "krw_socket.m", "kernel_layout.c", "target.m",
+                   "grabkernel.m", "content_view.swift"):
+        assert project.count(f"/* {source} in Sources */") == 4, source
+    for resource in ("Assets.xcassets", "revealer_squircle.png"):
+        assert project.count(f"/* {resource} in Resources */") == 4, resource
+
+    chiikawa_dir = APP / "chiikawa"
+    chiikawa_plist = read(chiikawa_dir / "Info.plist")
+    assert "CFBundleDisplayName" in chiikawa_plist
+    assert "<string>Chiikawa</string>" in chiikawa_plist
+    assert (chiikawa_dir / "Assets.xcassets" / "AppIcon.appiconset" /
+            "appicon-1024.png").is_file()
+    assert (chiikawa_dir / "revealer_squircle.png").is_file()
+
+    # All twelve HWX templates are bundled into both Demo and Chiikawa.
+    resources = ROOT.parent / "resources"
+    for template in (
+        "read_template.hwx", "write_max_template.hwx",
+        "write_exact6_template.hwx", "zero_template.hwx",
+        "read_h12_template.hwx", "zero_h12_template.hwx",
+        "zero_h18_template.hwx", "read_h13_template.hwx",
+        "read_s6_template.hwx", "read_s9_template.hwx",
+        "zero_s6_template.hwx", "zero_s9_template.hwx",
+    ):
+        assert (resources / template).is_file(), template
+        assert project.count(f"/* {template} in Resources */") == 4, template
+
+    view = read(APP / "content_view.swift")
+    header = read(APP / "bridging_header.h")
+    for marker in ("case downloading = 9", "downloading kernelcache...",
+                   "Downloading the required kernelcache.\\nKeep the app open.",
+                   "CFBundleDisplayName", "--krw-self-test",
+                   "--rc-getpid-only", "--auto-run"):
+        assert marker in view, marker
+    assert "DemoPhaseDownloading = 9" in header
 
     runner = read(APP / "demo_run.m")
     targets = read(APP / "demo_target.m")
@@ -93,6 +144,20 @@ def main() -> None:
     assert "krw_uses_socket_carrier" in duo
     assert "krw_kwrite64_exact_noreadback" in read(
         APP / "remotecall" / "duo_worker_io.m")
+
+    for marker in (
+        "KASLR downloading exact",
+        "KASLR exact-build kernelcache ready",
+        "KASLR using cached exact-build kernelcache",
+        "KASLR using bundled exact-build kernelcache",
+        "KASLR cached kernelcache rejected",
+        "KASLR disclosure and target derivation starting",
+        "KASLR resolved; preparing kernel access",
+        "KASLR and derived target cache accepted",
+    ):
+        assert marker in runner, marker
+    for stale in ("KASLR RESOLVED", "KASLR CACHE HIT"):
+        assert stale not in runner, stale
 
     print("PASS")
 
